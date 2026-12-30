@@ -756,8 +756,8 @@ stateDiagram-v2
 | 🗄️ **Planned SharedPreferences storage is unencrypted by design** | `shared_preferences` persists plain-text values on-device (or `localStorage` on web); unsuitable for secrets | Use `flutter_secure_storage` instead if any future value is sensitive |
 | 📛 **`applicationId` / `namespace` both use the placeholder `com.example.projeto_3`** | Shipping under `com.example.*` is rejected by both the Play Store and App Store | Change the applicationId/bundle identifier before any real release |
 | 🔓 **Android `exported="true"` on `MainActivity`** | Required for the launcher intent filter, but combined with future deep-link intent filters could widen the attack surface | Review exported components again once `lib/` and any intent handling is added |
-| 🧪 **No CI/lint gate currently enforced** | Nothing prevents committing broken or insecure Dart code once `lib/` is added | Add a CI workflow running `flutter analyze` and `flutter test` on every push |
-| 🧬 **No `flutter_lints` version pinned in `pubspec.yaml`** | `analysis_options.yaml` references `package:flutter_lints/flutter.yaml` but the package is not a declared dependency | Add `flutter_lints` to `dev_dependencies` explicitly |
+| 🧪 **CI analyzes and tests, but cannot pass yet** | The workflow runs `flutter analyze`, `flutter test`, and a web build; missing `lib/main.dart` breaks these steps | Implement the app entry point before treating CI as release-ready |
+| 🧬 **Analyzer dependency uses a version range** | `flutter_lints: ^5.0.0` is declared in `dev_dependencies`; the lockfile records the resolved version | Revisit the lockfile during SDK/toolchain upgrades |
 
 ---
 

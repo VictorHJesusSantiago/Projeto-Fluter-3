@@ -756,8 +756,8 @@ stateDiagram-v2
 | 🗄️ **Armazenamento SharedPreferences planejado é não criptografado por design** | `shared_preferences` persiste valores em texto puro no dispositivo (ou `localStorage` na web); inadequado para segredos | Usar `flutter_secure_storage` em vez disso, caso algum valor futuro seja sensível |
 | 📛 **`applicationId` / `namespace` usam ambos o placeholder `com.example.projeto_3`** | Publicar sob `com.example.*` é rejeitado tanto pela Play Store quanto pela App Store | Alterar o applicationId/bundle identifier antes de qualquer lançamento real |
 | 🔓 **Android `exported="true"` em `MainActivity`** | Necessário para o intent filter de lançamento, mas combinado a futuros intent filters de deep-link poderia ampliar a superfície de ataque | Revisar componentes exportados novamente assim que `lib/` e qualquer tratamento de intent forem adicionados |
-| 🧪 **Nenhum gate de CI/lint atualmente aplicado** | Nada impede o commit de código Dart quebrado ou inseguro uma vez que `lib/` seja adicionado | Adicionar um workflow de CI que execute `flutter analyze` e `flutter test` a cada push |
-| 🧬 **`flutter_lints` não fixado em `pubspec.yaml`** | `analysis_options.yaml` referencia `package:flutter_lints/flutter.yaml`, mas o pacote não é uma dependência declarada | Adicionar `flutter_lints` explicitamente em `dev_dependencies` |
+| 🧪 **CI executa análise, testes e build, mas ainda não pode passar** | O workflow chama `flutter analyze`, `flutter test` e o build web; a ausência de `lib/main.dart` interrompe essas etapas | Implementar o entry point antes de considerar a CI pronta para release |
+| 🧬 **Dependência do analisador usa uma faixa de versões** | `flutter_lints: ^5.0.0` está declarado em `dev_dependencies`; o lockfile registra a versão resolvida | Revisar o lockfile ao atualizar SDK/toolchain |
 
 ---
 

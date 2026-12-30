@@ -756,8 +756,8 @@ stateDiagram-v2
 | 🗄️ **El almacenamiento planificado de SharedPreferences no está cifrado por diseño** | `shared_preferences` persiste valores en texto plano en el dispositivo (o `localStorage` en web); inadecuado para secretos | Usar `flutter_secure_storage` en su lugar si algún valor futuro es sensible |
 | 📛 **`applicationId` / `namespace` usan ambos el placeholder `com.example.projeto_3`** | Publicar bajo `com.example.*` es rechazado tanto por Play Store como por App Store | Cambiar el applicationId/bundle identifier antes de cualquier lanzamiento real |
 | 🔓 **Android `exported="true"` en `MainActivity`** | Necesario para el intent filter de lanzamiento, pero combinado con futuros intent filters de deep-link podría ampliar la superficie de ataque | Revisar los componentes exportados nuevamente una vez que se agreguen `lib/` y cualquier manejo de intents |
-| 🧪 **Ninguna puerta de CI/lint aplicada actualmente** | Nada impide confirmar código Dart roto o inseguro una vez que se agregue `lib/` | Agregar un workflow de CI que ejecute `flutter analyze` y `flutter test` en cada push |
-| 🧬 **`flutter_lints` no fijado en `pubspec.yaml`** | `analysis_options.yaml` referencia `package:flutter_lints/flutter.yaml`, pero el paquete no es una dependencia declarada | Agregar `flutter_lints` explícitamente en `dev_dependencies` |
+| 🧪 **CI ejecuta análisis, pruebas y build, pero aún no puede pasar** | El workflow ejecuta `flutter analyze`, `flutter test` y build web; la falta de `lib/main.dart` interrumpe estos pasos | Implementar el entry point antes de considerar la CI lista para release |
+| 🧬 **La dependencia del analizador usa un rango** | `flutter_lints: ^5.0.0` está declarado en `dev_dependencies`; el lockfile registra la versión resuelta | Revisar el lockfile al actualizar el SDK/toolchain |
 
 ---
 
@@ -919,7 +919,7 @@ Dado que la app no puede compilarse ni lanzarse hoy, esta lista funciona tambié
 
 </details>
 
-## 📊 Métricas & Monitoreo
+## 📊 Métricas & Monitorización
 
 <details>
 <summary>▶️ <strong>Haga clic para expandir / contraer esta sección</strong></summary>
