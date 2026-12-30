@@ -28,7 +28,8 @@ android {
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.debug
+            // Keep release artifacts unsigned until a protected release key
+            // and signing pipeline are configured. Never ship with the debug key.
         }
     }
 }
